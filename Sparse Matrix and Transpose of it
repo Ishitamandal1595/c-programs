@@ -1,0 +1,142 @@
+#include<stdio.h>
+#include<stdlib.h>
+
+void swap(int *a, int *b)
+{
+    int temp;
+    temp=*b;
+    *b=*a;
+    *a=temp;
+}
+//sparse matrix and transpose of arrays
+int main()
+{
+    int i, j, ran, row, col, nonz=0;
+    printf("Enter the no of row:");
+    scanf("%d", &row);
+    printf("Enter the no of col:");
+    scanf("%d", &col);
+    int **arr=(int **)malloc(row*sizeof(int *));
+    for(i=0; i<row; i++)
+    {
+        arr[i]=(int *)malloc(col*sizeof(int));
+    }
+    printf("Enter the elements: \n");
+    for(i=0; i<row; i++)
+    {
+        for(j=0; j<col; j++)
+        {
+            scanf("%d", &arr[i][j]);
+        }
+    }
+    //transpose of the main matrix
+    printf("Transpose of the main matrix: \n");
+    int **tran=(int **)malloc(col*sizeof(int *));
+    for(i=0; i<col; i++)
+    {
+        tran[i]=(int *)malloc(row*sizeof(int));
+    }
+    for(i=0; i<row; i++)
+    {
+        for(j=0; j<col; j++)
+        {
+            tran[j][i]=arr[i][j];
+        }
+    }
+    for(i=0; i<col; i++)
+    {
+        for(j=0; j<row; j++)
+        {
+            printf("%d ", tran[i][j]);
+        }
+        printf("\n");
+    }
+    //finding num of nonzero elements
+    for(i=0; i<row; i++)
+    {
+        for(j=0; j<col; j++)
+        {
+            if(arr[i][j]!=0)
+                nonz++;
+        }
+    }
+    printf("'''%d '''", nonz);
+    if((3*nonz+3)>=row*col)
+    {
+        printf("Sparse matrix is not optimizing space!!");
+    }
+    else
+    {
+        printf("Sparse matrix is optimizable!!\n");
+        //sparse of normal 
+        int **spar=(int **)malloc((nonz+1)*sizeof(int *));
+        for(i=0; i<nonz+1; i++)
+        {
+            spar[i]=(int *)malloc(3*sizeof(int));
+        }
+        spar[0][0]=row;
+        spar[0][1]=col;
+        spar[0][2]=nonz;
+        int k=1;
+        for(i=0; i<row; i++)
+        {
+            for(j=0; j<col; j++)
+            {
+                if(arr[i][j]!=0)
+                {
+                    spar[k][0]=i;
+                    spar[k][1]=j;
+                    spar[k][2]=arr[i][j];
+                    k++;
+                }
+            }
+        }
+        printf("Sparse matrix is: \n");
+        for(i=0; i<nonz+1; i++)
+        {
+            for(j=0; j<3; j++)
+            {
+                printf("%d ", spar[i][j]);
+            }
+            printf("\n");
+        }
+        //transpose of sparse 
+        int **tspa=(int **)malloc((nonz+1)*sizeof(int *));
+        for(i=0; i<nonz+1; i++)
+        {
+            tspa[i]=(int *)malloc(3*sizeof(int));
+        }
+        tspa[0][0]=col;
+        tspa[0][1]=row;
+        tspa[0][2]=nonz;
+        for(i=1; i<nonz+1; i++)
+        {
+            tspa[i][0]=spar[i][1];
+            tspa[i][1]=spar[i][0];
+            tspa[i][2]=spar[i][2];
+        }
+        for(i=1; i<nonz; i++)
+        {
+            for(j=1; j<(nonz-i); j++)
+            {
+                if(tspa[i][0]>tspa[i+1][0])
+                {
+                    for(int k=0; k<3; k++)
+                    {
+                        swap(&tspa[i][k], &tspa[i+1][k]);
+                    }
+                }
+            }
+        }
+        printf("Transpose of Sparse matrix is: \n");
+        for(i=0; i<nonz+1; i++)
+        {
+            for(j=0; j<3; j++)
+            {
+                printf("%d ", tspa[i][j]);
+            }
+            printf("\n");
+        }
+    }
+    return 0;
+}
