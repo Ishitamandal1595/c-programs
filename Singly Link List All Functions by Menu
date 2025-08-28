@@ -1,0 +1,374 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct node_t {
+    int data;
+    struct node_t *next;
+} node;
+
+void display(node *head) {
+    if (head == NULL) {
+        printf("no element in the list\n");
+        return;
+    }
+    node *temp = head;
+    while (temp != NULL) {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    }
+    printf("NULL\n");
+}
+
+node *insertAtFirst(node *head, int val) {
+    node *temp = (node*)malloc(sizeof(node));
+    temp->data = val;
+    temp->next = head;
+    head=temp;
+    return head;   // return new head
+}
+
+node *insertAtEnd(node *head, int val)
+{
+    node *newnode=(node *)malloc(sizeof(node));
+    newnode->data = val;
+    newnode->next = NULL;
+    if(head==NULL)
+    {
+        head=newnode;
+        return head;
+    }
+    node *temp=head;
+    while(temp->next!=NULL)
+    {
+        temp=temp->next;
+    }
+    temp->next=newnode;
+    return head;
+}
+
+node *insertAtPosition(node *head, int pos, int val)
+{
+    node *newnode=(node *)malloc(sizeof(node));
+    newnode->data = val;
+    if(pos==0)
+    {
+        newnode->next=head;
+        head=newnode;
+        return head;
+    }
+    int count=0;
+    node *temp=head;
+    while(temp->next!=NULL && count<pos-1)
+    {
+        count++;
+        temp=temp->next;
+    }
+    if(temp->next==NULL)
+    {
+        printf("Position out of range\n");
+        return head;
+    }
+    newnode->next=temp->next;
+    temp->next=newnode;
+    return head;
+}
+
+node *deleteAtFront(node *head)
+{
+    node *temp=head;
+    if(head==NULL)
+    {
+        printf("Empty list! Nothing can be deleted.\n");
+        return head;
+    }
+    head=head->next;
+    temp->next=NULL;
+    return head;
+}
+
+node *deleteAtLast(node * head)
+{
+    if(head==NULL)
+    {
+        printf("Nothing to delete!\n");
+        return head;
+    }
+    node *temp=head;
+    while(temp->next->next!=NULL)
+    {
+        temp=temp->next;
+    }
+    temp->next=NULL;
+    return head;
+}
+
+node *deleteAtPos(node *head, int pos)
+{
+    if(head==NULL)
+    {
+        printf("Nothing to be deleted");
+        return head;
+    }
+    if(pos==0)
+    {
+        head=head->next;
+        return head;
+    }
+    int count=0;
+    node *temp=head;
+    while(temp->next!=NULL && count<pos-1)
+    {
+        count++;
+        temp= temp->next;
+    }
+    if(temp->next==NULL)
+    {
+        printf("Position out of list !\n");
+    }
+    temp->next=temp->next->next;
+    return head;
+}
+
+node *deleteOne(node *head, int val)
+{
+    if(head==NULL)
+    {
+        printf("List empty! Nothing to delete!\n");
+        return head;
+    }
+    node *temp=head;
+    while(temp->next!=NULL && temp->next->data!=val)
+    {
+        temp=temp->next;
+    }
+    if(temp->next==NULL)
+    {
+        printf("Element not in list!\n");
+        return head;
+    }
+    temp->next=temp->next->next;
+    return head;
+}
+
+node *deleteAll(node *head, int val)
+{
+    if(head==NULL)
+    {
+        printf("List Empty! Nothing to delete!\n");
+        return head;
+    }
+    node *temp=head;
+    int count=0;
+    while(temp->next!=NULL)
+    {
+        if(temp->data==val)
+            count++;
+        temp=temp->next;
+    }
+    if(count==0)
+    {
+        printf("Element is not in the list !\n");
+        return head;
+    }
+    temp=head;
+    while(count&& temp->next!=NULL)
+    {
+        if(head->data==val)
+        {
+            head=head->next;
+        }
+        if(temp->next->data==val)
+        {
+            temp->next=temp->next->next;
+            count --;
+        }
+        temp=temp->next;
+    }
+    return head;
+}
+
+node *returnFront(node *head)
+{
+    if(head==NULL)
+    {
+        printf("Empty list so no element at front !\n");
+    }
+    printf("Front of the list is %d\n", head->data);
+    return head;
+}
+
+node *returnPos(node *head, int pos)
+{
+    if(head==NULL)
+    {
+        printf("Empty list.. nothing to return.\n");
+    }
+    node *temp=head;
+    int count=0;
+    while(temp!= NULL && count!=pos)
+    {
+        temp=temp->next;
+        count ++;
+    }
+    if(temp==NULL)
+    {
+        printf("Position out of list.\n");
+        return head;
+    }
+    printf("At position the element is %d\n", temp->data);
+    return temp;
+}
+
+node *insertAfter(node *head, node *rp, int val)
+{
+    if(head==NULL)
+    {
+        printf("List is Empty!\n");
+        return head;
+    }
+    node *newnode=(node *)malloc(sizeof(node));
+    newnode->data=val;
+    newnode->next=rp->next;
+    rp->next=newnode;
+    return head;
+}
+
+node *insertBefore(node *head, node *rp, int val)
+{
+    if(head==NULL)
+    {
+        printf("List is Empty!\n");
+        return head;
+    }
+    node * newnode=(node *) malloc(sizeof(node));
+    newnode->data=val;
+    newnode->next=rp;
+    node *temp=head;
+    while(temp->next!=rp)
+    {
+        temp=temp->next;
+    }
+    temp->next=newnode;
+    return head;
+}
+
+node *deleteAfter(node *head, node *rp)
+{
+    if(head==NULL)
+    {
+        printf("List is empty !\n");
+        return head;
+    }
+    rp->next=rp->next->next;
+    return head;
+}
+
+node *deleteBefore(node *head, node *rp)
+{
+    if(head==NULL)
+    {
+        printf("List is Empty.\n");
+        return head;
+    }
+    node *temp=head;
+    while(temp->next->next!=rp)
+        temp=temp->next;
+    temp->next=rp;
+    return head;
+}
+
+void reverse(node *head)
+{
+    if(head==NULL)
+        return;
+    reverse(head->next);
+    printf("<- %d", head->data);
+}
+void menu()
+{
+    printf("Menu:\n 0. Display\t 1.Insert At First\t 2.Insert At End\t 3.Insert At Position\t 4.Delete At Front\t 5.Delete At End\t 6.Delete At Postition\t 7.Delete One\t 8.Delete All\t 9.Return Front\t 10.Return position\t 11.Insert After\t 12.Insert Before\t 13.Delete After\t 14.Delete Before\t 15. Reverse \n(16)Menu. (-1)exit.\n");
+}
+
+int main() {
+    node *head = NULL, *temp;   // start with empty list
+    menu();
+    temp=head;
+    printf("Position is counted from 0\n");
+    int ch, val, pos;
+    while(1)
+    {
+        printf("Enter your choice : ");
+        scanf("%d", &ch);
+        switch(ch)
+        {
+            case 16 : menu();
+                        break;
+            case -1 : exit(0);
+            case 0 : display(head);
+                        break;
+            case 1:            
+                    printf("Enter the val want to insert:");
+                    scanf("%d", &val);
+                    head=insertAtFirst(head, val);
+                        break;
+            case 2:            
+                    printf("Enter the val want to insert:");
+                    scanf("%d", &val);
+                    head=insertAtEnd(head, val);
+                        break;
+            case 3: 
+                    printf("Enter the val want to insert and the postion:");
+                    scanf("%d %d", &val, &pos);
+                    head=insertAtPosition(head, pos,val);
+                        break;
+            case 4: head=deleteAtFront(head);
+                        break;
+            case 5: head= deleteAtLast(head);
+                        break;
+            case 6:            
+                    printf("Enter the position you want to delete: ");
+                    scanf("%d", &pos);
+                    head=deleteAtPos(head, pos);
+                        break;
+            case 7:            
+                    printf("Enter the value you want to delete: ");
+                    scanf("%d", &val);
+                    head=deleteOne(head, val);
+                        break;
+            case 8:            
+                    printf("Enter the value you want to delete: ");
+                    scanf("%d", &val);
+                    head=deleteAll(head, val);
+                        break;
+            case 9: head=returnFront(head);
+                        break;
+            case 10:           
+                    printf("Ente the position you want to return:");
+                    scanf("%d", &pos);
+                    temp=returnPos(head, pos);
+                        break;
+            case 11:           
+                    printf("Enter the value you want to insert:");
+                    scanf("%d", &val);
+                    head=insertAfter(head, temp, val);
+                        break;
+            case 12:           
+                    printf("Enter the value you want to insert:");
+                    scanf("%d", &val);
+                    head=insertBefore(head, temp, val);
+                        break;
+            case 13:head=deleteAfter(head, temp);
+                        break;
+            case 14:head=deleteBefore(head, temp);
+                        break;
+            case 15:printf("NULL");
+                    reverse(head);
+                    printf("\n");
+                        break;
+            default:printf("Wrong Input Choice! Try again!");
+                    menu();
+                        break;
+        }
+    }
+    return 0;
+}
