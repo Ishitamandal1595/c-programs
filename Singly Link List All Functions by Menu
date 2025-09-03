@@ -82,7 +82,7 @@ node *deleteAtFront(node *head)
         return head;
     }
     head=head->next;
-    temp->next=NULL;
+    free(temp);
     return head;
 }
 
@@ -92,6 +92,11 @@ node *deleteAtLast(node * head)
     {
         printf("Nothing to delete!\n");
         return head;
+    }
+    if(head->next==NULL)
+    {
+        free(head);
+        return NULL;
     }
     node *temp=head;
     while(temp->next->next!=NULL)
@@ -111,21 +116,26 @@ node *deleteAtPos(node *head, int pos)
     }
     if(pos==0)
     {
-        head=head->next;
+        node *del=head->next;
+        free(head);
+        head=del;
         return head;
     }
     int count=0;
     node *temp=head;
-    while(temp->next!=NULL && count<pos-1)
+    while(temp!=NULL && count<pos-1)
     {
         count++;
         temp= temp->next;
     }
-    if(temp->next==NULL)
+    if(temp==NULL)
     {
         printf("Position out of list !\n");
+        return head;
     }
-    temp->next=temp->next->next;
+    node *DEL=temp->next;
+    temp->next=DEL->next;
+    free(DEL);
     return head;
 }
 
@@ -134,6 +144,11 @@ node *deleteOne(node *head, int val)
     if(head==NULL)
     {
         printf("List empty! Nothing to delete!\n");
+        return head;
+    }
+    if(head->data==val)
+    {
+        head=head->next;
         return head;
     }
     node *temp=head;
@@ -182,7 +197,8 @@ node *deleteAll(node *head, int val)
             temp->next=temp->next->next;
             count --;
         }
-        temp=temp->next;
+        else
+            temp=temp->next;
     }
     return head;
 }
@@ -202,6 +218,7 @@ node *returnPos(node *head, int pos)
     if(head==NULL)
     {
         printf("Empty list.. nothing to return.\n");
+        return head;
     }
     node *temp=head;
     int count=0;
@@ -240,10 +257,16 @@ node *insertBefore(node *head, node *rp, int val)
         printf("List is Empty!\n");
         return head;
     }
-    node * newnode=(node *) malloc(sizeof(node));
+    node *newnode=(node *) malloc(sizeof(node));
     newnode->data=val;
     newnode->next=rp;
     node *temp=head;
+    if(head==rp)
+    {
+        newnode->next=head;
+        head=newnode;
+        return head;
+    }
     while(temp->next!=rp)
     {
         temp=temp->next;
@@ -259,6 +282,11 @@ node *deleteAfter(node *head, node *rp)
         printf("List is empty !\n");
         return head;
     }
+    if (rp == NULL || rp->next == NULL)
+    {
+        printf("No node exists after the given node!\n");
+        return head;
+    }
     rp->next=rp->next->next;
     return head;
 }
@@ -268,6 +296,19 @@ node *deleteBefore(node *head, node *rp)
     if(head==NULL)
     {
         printf("List is Empty.\n");
+        return head;
+    }
+    if(rp==NULL || rp==head)
+    {
+        printf("No node exists before the given node!\n");
+        return head;
+    }
+
+    if(head->next == rp)
+    {
+        node *del = head;
+        head = rp;
+        free(del);
         return head;
     }
     node *temp=head;
